@@ -44,6 +44,7 @@
 -- In 2015-01-04, the temperature was higher than the previous day (20 -> 30).
 
 #MySQL script
+ 
 SELECT 
     w1.id
 FROM 
@@ -56,18 +57,17 @@ WHERE
     w1.temperature > w2.temperature;
 
 #NOTE -----------------------------------------------------------------------
-SELECT 
-    *
-FROM 
-    Weather w1
-JOIN 
-    Weather w2;
+-- SELECT 
+--     *
+-- FROM 
+--     Weather w1
+-- JOIN 
+--     Weather w2;
 
-    IS SAME AS BELOW, BOTH PRODUCE SELF CARTESIAN OF TABLE Weather
+--     IS SAME AS BELOW, BOTH PRODUCE SELF CARTESIAN OF TABLE Weather
 
-SELECT 
-    *
-FROM 
-    Weather w1, Weather w2;
-
+-- SELECT 
+--     *
+-- FROM 
+--     Weather w1, Weather w2;
 -----------------------------------------------------------------------------
