@@ -72,3 +72,23 @@ FROM salary_counts;
 # NOTE: IN UNION ALL, column name in result is determined by first select  statement and for further select statement only requirement is to return same no of columns in same order and their column aliases are ignored if given. Thats why above query for below 2 select statement, there is no alias for accounts_count
 
 #ABOVE QUERY IS THE TRANFORMATION OF horizontal table (table having only one row and multiple columns) to vertical table (table having only one column and multiple rows , i.e., category column is the vertical table is the name of different columns in the horizontal table) i.e., columns of horizontal table becomes rows of vertical table
+
+#solution using left join
+-- SELECT c.category, COUNT(account_id) AS accounts_count
+-- FROM
+--     (
+--         SELECT 'Low Salary' AS category
+--         UNION ALL
+--         SELECT 'Average Salary'
+--         UNION ALL
+--         SELECT 'High Salary'
+--     ) c
+-- LEFT JOIN
+-- Accounts a
+-- ON 
+-- c.category = 'Low Salary' AND a.income<20000
+-- OR 
+-- c.category = 'Average Salary' AND a.income BETWEEN 20000 AND 50000
+-- OR
+-- c.category = 'High Salary' AND a.income>50000
+-- GROUP BY c.category
