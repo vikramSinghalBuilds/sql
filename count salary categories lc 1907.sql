@@ -1,0 +1,74 @@
+-- Table: Accounts
+
+-- +-------------+------+
+-- | Column Name | Type |
+-- +-------------+------+
+-- | account_id  | int  |
+-- | income      | int  |
+-- +-------------+------+
+-- account_id is the primary key (column with unique values) for this table.
+-- Each row contains information about the monthly income for one bank account.
+ 
+
+-- Write a solution to calculate the number of bank accounts for each salary category. The salary categories are:
+
+-- "Low Salary": All the salaries strictly less than $20000.
+-- "Average Salary": All the salaries in the inclusive range [$20000, $50000].
+-- "High Salary": All the salaries strictly greater than $50000.
+-- The result table must contain all three categories. If there are no accounts in a category, return 0.
+
+-- Return the result table in any order.
+
+-- The result format is in the following example.
+
+ 
+
+-- Example 1:
+
+-- Input: 
+-- Accounts table:
+-- +------------+--------+
+-- | account_id | income |
+-- +------------+--------+
+-- | 3          | 108939 |
+-- | 2          | 12747  |
+-- | 8          | 87709  |
+-- | 6          | 91796  |
+-- +------------+--------+
+-- Output: 
+-- +----------------+----------------+
+-- | category       | accounts_count |
+-- +----------------+----------------+
+-- | Low Salary     | 1              |
+-- | Average Salary | 0              |
+-- | High Salary    | 3              |
+-- +----------------+----------------+
+-- Explanation: 
+-- Low Salary: Account 2.
+-- Average Salary: No accounts.
+-- High Salary: Accounts 3, 6, and 8.
+
+# Write your MySQL query statement below
+WITH salary_counts AS (
+    SELECT
+        COUNT(CASE WHEN income < 20000 THEN 1 END) AS low_salary,
+        COUNT(CASE WHEN income BETWEEN 20000 AND 50000 THEN 1 END) AS average_salary,
+        COUNT(CASE WHEN income > 50000 THEN 1 END) AS high_salary
+    FROM Accounts
+)
+SELECT 'Low Salary' AS category, low_salary AS accounts_count
+FROM salary_counts
+
+UNION ALL
+
+SELECT 'Average Salary', average_salary
+FROM salary_counts
+
+UNION ALL
+
+SELECT 'High Salary', high_salary
+FROM salary_counts;
+
+# NOTE: IN UNION ALL, column name in result is determined by first select  statement and for further select statement only requirement is to return same no of columns in same order and their column aliases are ignored if given. Thats why above query for below 2 select statement, there is no alias for accounts_count
+
+#ABOVE QUERY IS THE TRANFORMATION OF horizontal table (table having only one row and multiple columns) to vertical table (table having only one column and multiple rows , i.e., category column is the vertical table is the name of different columns in the horizontal table) i.e., columns of horizontal table becomes rows of vertical table
